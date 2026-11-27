@@ -232,4 +232,10 @@
  The @rhombus(label) argument is used only to determine the default
  value of @rhombus(max_len).
 
+@(history:
+    ~changed "1.1.0.4":
+      @elem{Changed to include @rhombus(space) before the newline for
+            multi-line output, consistent with Racket's error-message
+            formatting.})
+
 }

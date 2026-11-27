@@ -3,7 +3,7 @@
 (define collection 'multi)
 
 (define deps
-  '(["base" #:version "8.14"]
+  '(["base" #:version "9.4.0.8"]
     ["compiler-lib" #:version "1.13"]
     ["pretty-expressive-lib" #:version "1.1"]
     ["shrubbery-lib" #:version "0.3"]
@@ -16,6 +16,6 @@
 (define license '(Apache-2.0 OR MIT))
 
 ;; keep in sync with runtime version at "rhombus/private/amalgam/version.rkt"
-(define version "1.1.0.3")
+(define version "1.1.0.4")
 
 (define language-families '("Rhombus"))
