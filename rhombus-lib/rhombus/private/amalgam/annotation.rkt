@@ -160,9 +160,7 @@
                              (cons id (syntax-local-state-ref to-be-defined-ids-key null))))
 
   (define (raise-not-a-annotation id ctx)
-    (when (for/or ([to-be-defined-id (in-list (if (syntax-transforming?)
-                                                  (syntax-local-state-ref to-be-defined-ids-key null)
-                                                  null))])
+    (when (for/or ([to-be-defined-id (in-list (syntax-local-state-ref to-be-defined-ids-key null))])
             (free-identifier=? id (in-annotation-space to-be-defined-id)))
       (raise-syntax-error #f
                           "use of an annotation before its definition is complete"

@@ -223,9 +223,11 @@
 
  The indentation function used by @rhombus(error.text) and related
  functions. If @rhombus(s) has multiple lines or if it is longer than
- @rhombus(max_len) characters, then @rhombus(s) is prefixed with a
- newline, and each line of @rhombus(s) is prefixed with @rhombus(tab).
- Otherwise, @rhombus(s) is prefixed with just @rhombus(space).
+ @rhombus(max_len) characters, then @rhombus(s) is prefixed with
+ @rhombus(space) followed by a newline, and each line of @rhombus(s) is
+ prefixed with @rhombus(tab). Otherwise, @rhombus(s) is prefixed with
+ just @rhombus(space). Keeping @rhombus(space) before the newline
+ matches the way that Racket formats a multi-line field value.
 
  The @rhombus(label) argument is used only to determine the default
  value of @rhombus(max_len).

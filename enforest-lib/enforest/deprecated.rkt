@@ -19,16 +19,12 @@
 
 ;; Warn once per module expansion, when expanding; since this module's
 ;; instance is shared (cross-phase persistent), use expansion-local state
-(define global-already-complained (make-hasheq))
 (define already-complained-key (gensym 'already-complained))
 (define (get-already-complained)
-  (cond
-    [(syntax-transforming?)
-     (or (syntax-local-state-ref already-complained-key #f)
-         (let ([ht (make-hasheq)])
-           (syntax-local-state-set! already-complained-key ht)
-           ht))]
-    [else global-already-complained]))
+  (or (syntax-local-state-ref already-complained-key #f)
+      (let ([ht (make-hasheq)])
+        (syntax-local-state-set! already-complained-key ht)
+        ht)))
 
 (define (warn-deprecated! name date-str)
   (define already-complained (get-already-complained))

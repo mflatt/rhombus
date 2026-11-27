@@ -66,9 +66,8 @@
   (define (check-unbound-identifier-early!)
     (syntax-local-state-set! early-unbound-key (syntax-local-phase-level)))
   (define (early-unbound?)
-    (and (syntax-transforming?)
-         (eqv? (syntax-local-state-ref early-unbound-key #f)
-               (syntax-local-phase-level))))
+    (eqv? (syntax-local-state-ref early-unbound-key #f)
+          (syntax-local-phase-level)))
 
   (define (make-identifier-expression id)
     (unless (identifier-binding id)
