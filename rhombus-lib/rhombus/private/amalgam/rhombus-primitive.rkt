@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (provide set-primitive-contract!
          set-primitive-contract-combinator!
          set-primitive-who!

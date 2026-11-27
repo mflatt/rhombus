@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require racket/treelist
          "to-list.rkt"
          "dot-property.rkt"

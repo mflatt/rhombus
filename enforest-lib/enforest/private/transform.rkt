@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require syntax/stx
          syntax/parse/pre
          "../proc-name.rkt"

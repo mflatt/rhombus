@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require syntax/parse/pre
          "introducer.rkt"
          (for-template racket/unsafe/undefined

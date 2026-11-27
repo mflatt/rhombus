@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require "../version-case.rkt")
 
 (provide prop:field-name->accessor field-name->accessor? field-name->accessor-ref

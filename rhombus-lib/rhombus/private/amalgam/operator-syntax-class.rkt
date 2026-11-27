@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require (for-syntax racket/base
                      syntax/parse/pre)
          (submod "syntax-class-primitive.rkt" for-syntax-class-syntax)

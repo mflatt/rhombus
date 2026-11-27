@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require (for-syntax racket/base)
          "key-comp.rkt"
          (submod "map.rkt" for-key-comp)

@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 
 (provide make-deprecated-rename-transformer
          warn-deprecated!)
@@ -16,9 +17,21 @@
   (unless (string? date) (raise-argument-error who "string?" date))
   (deprecated-rename-transformer (syntax-property to-id 'not-free-identifier=? #t) name date))
 
-(define already-complained (make-hasheq))
+;; Warn once per module expansion, when expanding; since this module's
+;; instance is shared (cross-phase persistent), use expansion-local state
+(define global-already-complained (make-hasheq))
+(define already-complained-key (gensym 'already-complained))
+(define (get-already-complained)
+  (cond
+    [(syntax-transforming?)
+     (or (syntax-local-state-ref already-complained-key #f)
+         (let ([ht (make-hasheq)])
+           (syntax-local-state-set! already-complained-key ht)
+           ht))]
+    [else global-already-complained]))
 
 (define (warn-deprecated! name date-str)
+  (define already-complained (get-already-complained))
   (unless (hash-ref already-complained name #f)
     (hash-set! already-complained name #t)
     (log-error (string-append-immutable

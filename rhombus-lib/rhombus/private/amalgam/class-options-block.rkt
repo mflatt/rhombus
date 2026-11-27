@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require syntax/parse/pre
          (for-template "parens.rkt")
          "namespace-options-block.rkt")

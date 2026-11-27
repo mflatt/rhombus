@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require "../proc-name.rkt")
 
 (provide check-is-syntax

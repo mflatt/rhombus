@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require racket/mutability
          racket/treelist
          racket/mutable-treelist

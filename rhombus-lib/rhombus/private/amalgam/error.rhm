@@ -2,7 +2,7 @@
 import:
   "core-meta.rkt" open
   "maybe.rhm" open
-  lib("racket/base.rkt")
+  lib("rhombus/private/amalgam/racket-base0.rkt") as base // not racket/base, which has phase-1 exports
 
 use_static
 
@@ -25,7 +25,9 @@ namespace error:
     text
     val
     vals
-    annot
+    // defined as `annot_clause`, since a phase-0 `annot` would conflict
+    // with Rhombus's phase-1 `annot` in a cross-phase persistent module
+    rename: annot_clause as annot
 
     // helper
     reindent
@@ -124,9 +126,9 @@ fun vals(~label: label :: String = "values", v, ...) :~ Clause:
                                          ...)
       )
 
-fun annot(~label: label :: String = "annotation",
-          ~realm: realm :: Symbol = #'rhombus,
-          annotation) :~ Clause:
+fun annot_clause(~label: label :: String = "annotation",
+                 ~realm: realm :: Symbol = #'rhombus,
+                 annotation) :~ Clause:
   Clause(
     label ++ ":" ++ reindent(base.#{error-contract->adjusted-string}(annotation, realm),
                              ~label: label)

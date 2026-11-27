@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require (for-syntax racket/base
                      syntax/parse/pre
                      syntax/strip-context
@@ -114,11 +115,17 @@
          (syntax/loc stx (begin)))])))
 
 (begin-for-syntax
-  ;; The following table is newly instantiated for each module
-  ;; expansion that uses `module+', so it is effectively
-  ;; module-local:
-  (define-values (submodule->stxs-box) (make-weak-hash))
+  ;; The table mapping submodule names to accumulated bodies is local
+  ;; to the enclosing module's expansion, since this module's instance
+  ;; is shared (cross-phase persistent):
+  (define submodule->stxs-box-key (gensym 'module+))
+  (define (get-submodule->stxs-box)
+    (or (syntax-local-state-ref submodule->stxs-box-key #f)
+        (let ([ht (make-hasheq)])
+          (syntax-local-state-set! submodule->stxs-box-key ht)
+          ht)))
   (define (get-stxs-box ctx-stx form-stx the-submodule-stx lift? lang-stx)
+    (define submodule->stxs-box (get-submodule->stxs-box))
     (define bx (hash-ref submodule->stxs-box (syntax-e the-submodule-stx) #f))
     (when bx
       (define m (unbox bx))

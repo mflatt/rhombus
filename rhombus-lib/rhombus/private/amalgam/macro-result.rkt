@@ -1,4 +1,5 @@
 #lang racket/base
+(#%declare #:unsafe-cross-phase-persistent)
 (require "realm.rkt")
 
 (provide raise-bad-macro-result)
